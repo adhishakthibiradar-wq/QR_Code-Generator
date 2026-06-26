@@ -1,16 +1,45 @@
-# React + Vite
+# Smart QR Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project was developed as part of a developer assessment task for Digital Heroes.
 
-Currently, two official plugins are available:
+The application allows users to generate QR codes from text, URLs, and multi-line content. While QR generators are common applications, I used this project as an opportunity to demonstrate frontend development skills, React state management, responsive UI design, and third-party library integration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+* Generate QR codes from text and URLs
+* Support for multi-line content
+* QR size customization
+* QR and background color customization
+* Dark/Light mode toggle
+* Download QR codes as PNG images
+* Copy text to clipboard
+* Responsive user interface
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+* React.js
+* Vite
+* JavaScript (ES6+)
+* HTML5
+* CSS3
+* qrcode.react
+* html-to-image
+* Git & GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## What I Learned
+
+During this project I practiced:
+
+* Managing application state with React Hooks
+* Integrating external React libraries
+* Implementing dark mode functionality
+* Creating reusable and responsive UI components
+* Managing project versions using Git and GitHub
+
+## Purpose
+
+This project was built to demonstrate practical frontend development skills and code organization rather than to solve a unique industry problem.
+
+## Author
+
+Adishakti Biradar
