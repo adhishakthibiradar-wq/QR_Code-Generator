@@ -21,12 +21,16 @@ h1 {
 }
 
 input,
+textarea,
 select {
   width: 100%;
   padding: 12px;
   margin-bottom: 15px;
   border: 1px solid #ddd;
   border-radius: 8px;
+}
+textarea {
+  resize: vertical;
 }
 
 button {
@@ -60,4 +64,62 @@ button {
   color: white;
   text-decoration: none;
   border-radius: 8px;
+}
+.color-section {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.color-section input {
+  width: 60px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.subtitle {
+  color: gray;
+  margin-bottom: 20px;
+}
+
+.theme-btn {
+  margin-bottom: 20px;
+  background: #111827;
+}
+
+.history {
+  margin-top: 30px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+}
+.dark {
+  background: #111827;
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.dark h1,
+.dark h3,
+.dark p,
+.dark label {
+  color: white;
+}
+
+.dark .subtitle {
+  color: #d1d5db;
+}
+
+.dark input,
+.dark select {
+  background: #1f2937;
+  color: white;
+  border: 1px solid #374151;
+}
+
+.dark .history {
+  background: #1f2937;
 }

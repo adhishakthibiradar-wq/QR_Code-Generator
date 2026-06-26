@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { toPng } from "html-to-image";
 import "./App.css";
@@ -6,6 +6,9 @@ import "./App.css";
 function App() {
   const [text, setText] = useState("");
   const [size, setSize] = useState(300);
+  const [fgColor, setFgColor] = useState("#000000");
+  const [bgColor, setBgColor] = useState("#ffffff");
+  const [darkMode, setDarkMode] = useState(false);
 
   const qrRef = useRef();
 
@@ -22,16 +25,30 @@ function App() {
       .catch((err) => console.log(err));
   };
 
+   const copyText = () => {
+    navigator.clipboard.writeText(text);
+    alert("Copied successfully!");
+  };
   return (
-    <div className="container">
-      <h1>QR Code Generator</h1>
+    <div className={`container ${darkMode ? "dark" : ""}`}>
+      <h1>Smart QR Generator</h1>
 
-      <input
-        type="text"
-        placeholder="Enter URL or Text"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
+<p className="subtitle">
+Generate, customize and download QR codes instantly.
+</p>
+      <button
+  className="theme-btn"
+  onClick={() => setDarkMode(!darkMode)}
+>
+  {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+</button>
+
+      <textarea
+  placeholder="Enter URL orText"
+  value={text}
+  onChange={(e) => setText(e.target.value)}
+  rows="10"
+/>
 
       <select
         value={size}
@@ -41,12 +58,35 @@ function App() {
         <option value="300">300 x 300</option>
         <option value="400">400 x 400</option>
       </select>
+      <div className="color-section">
+  <label>QR Color</label>
+  <input
+    type="color"
+    value={fgColor}
+    onChange={(e) => setFgColor(e.target.value)}
+  />
+
+  <label>Background Color</label>
+  <input
+    type="color"
+    value={bgColor}
+    onChange={(e) => setBgColor(e.target.value)}
+  />
+</div>
 
       {text && (
         <>
           <div className="qr-box" ref={qrRef}>
-            <QRCodeCanvas value={text} size={size} />
+            <QRCodeCanvas
+  value={text}
+  size={size}
+  fgColor={fgColor}
+  bgColor={bgColor}
+/>
           </div>
+          <button onClick={copyText}>
+             Copy Text
+         </button>
 
           <button onClick={downloadQR}>
             Download QR
